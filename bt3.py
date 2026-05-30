@@ -18,20 +18,31 @@ product_list = [
         "quantity": 10
     }
 ]
-
+choice = 0
 while True : 
-    print('''
+    choice = input('''
 ===== HỆ THỐNG QUẢN LÝ SẢN PHẨM YODY =====
 1. Hiển thị danh sách sản phẩm
 2. Thêm sản phẩm mới
 3. Cập nhật thông tin sản phẩm
 4. Xóa sản phẩm theo mã
 5. Thoát chương trình
- 
+nhập lựa chọn (1-5):
 ''')
-    choice = int(input("Nhập lựa chọn từ người dùng : "))
+    
+    
+    if not choice.isdigit():
+        print("nhập số không được nhập chữ")
+        continue
+
+
+    if choice < '1' or choice > '5':
+        print("Lựa chọn không hợp lệ, vui lòng nhập lại từ 1-5!")
+        continue
+
+    
     match choice: 
-        case 1: 
+        case '1': 
             # hiển thị danh sách sản phẩmm: 
             print("")
             print("Danh sách sản phẩm hiện tại : ")
@@ -41,11 +52,11 @@ while True :
                 for index , prod in enumerate(product_list):
                     print(f"{index + 1}. Mã SP: {prod['product_id']} | Tên: {prod['product_name']} | "f"Giá: {prod['price']} | Số lượng: {prod['quantity']}")
                 
-        case 2: 
+        case '2': 
             # thêm sản phẩm 
             print("")
             print("----thêm sản phẩm mới---")
-            new_id = int(input("Nhập mã sản phẩm mới : ")).strip().upper()
+            new_id = input("Nhập mã sản phẩm mới : ").strip().upper()
             new_name = input("nhập tên sản phẩm mới: ").strip()
             new_price = int(input("Nhập giá sản phẩm : "))
             number_produce = int(input("Nhập số lượng sản phẩm: "))
@@ -67,27 +78,32 @@ while True :
                 "quantity": number_produce
             }
             product_list.append(new_product)
-            print("thêm sản phẩm ")
+            print("thêm sản phẩm thành cong")
 
-        case 3:
+        case '3':
             print("\n--- CẬP NHẬT THÔNG TIN SẢN PHẨM ---")
             update_id = input("Nhập mã sản phẩm cần cập nhật: ").strip().upper()
             
-            find = False
-            for pro in product_list:
+            for prod in product_list:
                 if prod["product_id"] == update_id:
                     print(f"Đang cập nhật sản phẩm: {prod['product_name']}")
-                    prod["product_name"] = input("Nhập tên mới: ").strip()
-                    prod["price"] = int(input("Nhập giá mới: "))
-                    prod["quantity"] = int(input("Nhập số lượng mới: "))
-                    print("Cập nhật thành công!")
-                    find = True
-                    break
-            
-            if not find:
-                print("Không tìm thấy mã sản phẩm cần cập nhật!")
+                    new_name = input("Nhập tên mới: ").strip()
+                    new_price = input("Nhập giá mới: ")
+                    new_qty = input("Nhập số lượng mới: ")
+                    
+                    if new_price.isdigit() and new_qty.isdigit():
+                        prod["product_name"] = new_name
+                        prod["price"] = int(new_price)
+                        prod["quantity"] = int(new_qty)
+                        print("Cập nhật thành công!")
+                    else:
+                        print("Giá và số lượng phải là số nguyên dương")
+                    break  # Dừng vòng lặp sau khi đã cập nhật xong
+            else:
+                print("Không tìm thấy mã sản phẩm cần cập nhật")
 
-        case 4:
+
+        case '4':
             print("\n--- XÓA SẢN PHẨM ---")
             delete_id = input("Nhập mã sản phẩm cần xóa: ").strip().upper()
             
@@ -102,8 +118,11 @@ while True :
             if not found:
                 print("Không tìm thấy mã sản phẩm cần xoá!")
 
-        case 5: 
-            print("Thoát chương trình.Sau đó dừng chương trình.")
+        case '5': 
+            print("Thoát chương trình")
+            break
+        
+
 
              
             
