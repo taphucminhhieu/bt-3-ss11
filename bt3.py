@@ -58,27 +58,45 @@ nhập lựa chọn (1-5):
             print("----thêm sản phẩm mới---")
             new_id = input("Nhập mã sản phẩm mới : ").strip().upper()
             new_name = input("nhập tên sản phẩm mới: ").strip()
-            new_price = int(input("Nhập giá sản phẩm : "))
-            number_produce = int(input("Nhập số lượng sản phẩm: "))
-            
-            # check âm dương
-            if new_price < 0 and number_produce < 0:
-                print("Giá/Số lượng không hợp lệ")
-                
+            new_price = input("Nhập giá sản phẩm : ")
+            number_produce = input("Nhập số lượng sản phẩm: ")
+                           
             # check trùng 
-                for  product in product_list : 
-                    if product["product_id"] == new_id: 
+            for  product in product_list : 
+                if product["product_id"] == new_id: 
                         print("trùng dữ liệu")
+                        break
+                else:
+                        new_name = input("Nhập tên sản phẩm mới: ").strip()
+                        price_str = input("Nhập giá sản phẩm: ")
+                        qty_str = input("Nhập số lượng sản phẩm: ")
 
+            # check nhập chữ 
+                if not new_price.isdigit():
+                    print("nhập số không được nhập chữ cho giá sản phẩm ")
+                    continue
 
-            new_product = {
-                "product_id": new_id,
-                "product_name": new_name,
-                "price": new_price,
-                "quantity": number_produce
-            }
-            product_list.append(new_product)
-            print("thêm sản phẩm thành cong")
+                if not number_produce.isdigit():
+                    print("nhập số không được nhập chữ cho số lượng sản phẩm ")
+                    continue
+
+                if new_price.isdigit() and number_produce.isdigit():
+                    price = int(new_price)
+                    qty = int(number_produce)
+                    
+                    if price >= 0 and qty >= 0:
+                        new_product = {
+                            "product_id": new_id,
+                            "product_name": new_name,
+                            "price": price,
+                            "quantity": qty
+                        }
+                        product_list.append(new_product)
+                        print("Thêm sản phẩm thành công!")
+                    else:
+                        print("Lỗi: Giá và số lượng phải là số không âm!")
+            else:
+                    print("Lỗi: Giá và số lượng phải là số nguyên!")
 
         case '3':
             print("\n--- CẬP NHẬT THÔNG TIN SẢN PHẨM ---")
